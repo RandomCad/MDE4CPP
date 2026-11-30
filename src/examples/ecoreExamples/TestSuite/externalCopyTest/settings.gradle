@@ -7,7 +7,7 @@ pluginManagement {
 	}
 }
 
-rootProject.name = 'testTest'
+rootProject.name = 'externalCopyTest'
 
 include ':model'
 include ':src_gen'

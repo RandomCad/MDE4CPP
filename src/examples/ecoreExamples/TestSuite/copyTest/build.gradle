@@ -18,6 +18,15 @@ if (OperatingSystem.current().isWindows()) {
 }
 
 
+task runCommandCompileApplicationForCopyTest(type:Exec) {
+	if (OperatingSystem.current().isWindows()) {
+		commandLine 'cmd', '/c', 'gradlew application:compileApplicationForCopyTestSrc'
+	} else {
+		commandLine '/bin/sh', '-c', 'gradlew application:compileApplicationForCopyTestSrc'
+	}
+	dependsOn 'compileCopyTest'
+
+}
 
 task generateCopyTest(type: tui.sse.mde4cpp.MDE4CPPGenerate) {
 	group 'copyTest'	
@@ -57,6 +66,14 @@ task compileCopyTest() {
 		]
 }
 
+task compileApplicationForCopyTest{
+	group 'copyTest'
+	description 'compile ApplicationForcopyTest'
+
+	dependsOn 'runCommandCompileApplicationForCopyTest'
+	dependsOn 'compileCopyTest'
+	mustRunAfter = ["compileCopyTest"]
+}
 
 task buildCopyTest() {
 	group 'copyTest'
@@ -64,6 +81,7 @@ task buildCopyTest() {
 
 	dependsOn 'generateCopyTest'
 	dependsOn 'compileCopyTest'
+	dependsOn 'compileApplicationForCopyTest'
 
 	dependsOn getRootProject().getTasksByName('buildEcore', true)
 }
