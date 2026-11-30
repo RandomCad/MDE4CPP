@@ -209,6 +209,9 @@ task compileApplicationFor[packageName.toUpperFirst()/]Src(type: tui.sse.mde4cpp
 [for (pack : EPackage | aPackage.metaModelLibraries()->reject(doNotGenerateEPackage())) ? (not(pack.name = aPackage.name))]
 	inputs.files({ getRootProject().getTasksByName('compile[pack.name.toUpperFirst()/]Src', true).collect { it.outputs.files } })
 [/for]
+[else]
+	[comment test application in the same model: a rebuilt own library has to be copied to application/test again /]
+	inputs.files({ getRootProject().getTasksByName('compile[packageName.toUpperFirst()/]Src', true).collect { it.outputs.files } })
 [/if]
 [/if]
 

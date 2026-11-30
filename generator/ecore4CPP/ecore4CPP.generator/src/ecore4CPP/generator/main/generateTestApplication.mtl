@@ -24,7 +24,7 @@
 	packageName : String = aPackage.name; 
 	fileName : String = '../application/src/main.cpp';
 	testFileName : String = 'test/' + packageName + 'Test.cpp';
-	testedPackage : EPackage = if (aPackage.isTestModel()) then aPackage.testedPackages()->first().getRootPackage() else aPackage endif;
+	testedPackage : EPackage = if (aPackage.isTestModel()) then aPackage.testedPackages()->first().getRootPackage() else aPackage.getRootPackage() endif;
 	testedName : String = testedPackage.name;
 }]
 [printInfo(fileGenerationMessage(fileName, 'test application source file'), 2)/]
