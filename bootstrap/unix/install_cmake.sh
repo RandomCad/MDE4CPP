@@ -17,6 +17,7 @@ fi
 
 CMAKE_FULL_VERSION="${MDE4CPP_CMAKE_VERSION}.${MDE4CPP_CMAKE_BUILD}"
 echo "${C_PURPLE}[install_cmake]${C_ORANGE} MDE4CPP_CMAKE_VERSION=${CMAKE_FULL_VERSION}${C_RESET}"
+FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
 
 if [ "$(uname -s)" = "Darwin" ]; then
     if command -v cmake >/dev/null 2>&1; then
@@ -25,7 +26,12 @@ if [ "$(uname -s)" = "Darwin" ]; then
             echo "${C_PURPLE}[install_cmake]${C_SUCCESS} CMake ${CMAKE_FULL_VERSION} is already installed.${C_RESET}"
             exit 0
         fi
-        echo "${C_PURPLE}[install_cmake]${C_SUCCESS} Found CMake ${INSTALLED_VERSION}, but need ${CMAKE_FULL_VERSION}.${C_RESET}"
+      action="$(decide_reinstall_action "install_cmake" "${INSTALLED_VERSION}" "${CMAKE_FULL_VERSION}")"
+      case "$action" in
+        install) ;;
+        skip) exit 0 ;;
+        fail) exit 1 ;;
+      esac
     fi
     echo "${C_PURPLE}[install_cmake]${C_INFO} Installing cmake via Homebrew...${C_RESET}"
     brew install cmake
@@ -37,12 +43,16 @@ else
         echo "${C_PURPLE}[install_cmake]${C_SUCCESS} CMake ${CMAKE_FULL_VERSION} is already installed. Skipping.${C_RESET}"
         exit 0
       fi
-      echo "${C_PURPLE}[install_cmake]${C_SUCCESS} Found CMake ${INSTALLED_VERSION}. Installing CMake ${CMAKE_FULL_VERSION}.${C_RESET}"
+      action="$(decide_reinstall_action "install_cmake" "${INSTALLED_VERSION}" "${CMAKE_FULL_VERSION}")"
+      case "$action" in
+        install) ;;
+        skip) exit 0 ;;
+        fail) exit 1 ;;
+      esac
+      echo "${C_PURPLE}[install_cmake]${C_INFO} Installing CMake ${CMAKE_FULL_VERSION}.${C_RESET}"
     else
       echo "${C_PURPLE}[install_cmake]${C_INFO} CMake is not installed. Installing CMake ${CMAKE_FULL_VERSION}.${C_RESET}"
     fi
-
-    require_sudo "$@"
 
     ARCH=$(get_arch)
     if [[ "${ARCH}" == "unknown" ]]; then
@@ -63,7 +73,7 @@ else
     download_file "${DOWNLOAD_URL}" "${TMP_DIR}/${ARCHIVE_NAME}"
 
     echo "${C_PURPLE}[install_cmake]${C_INFO} Extracting CMake to /usr/local${C_RESET}"
-    tar -xzf "${TMP_DIR}/${ARCHIVE_NAME}" -C /usr/local --strip-components=1
+    sudo tar -xzf "${TMP_DIR}/${ARCHIVE_NAME}" -C /usr/local --strip-components=1
 
     if ! command -v cmake >/dev/null 2>&1; then
       echo "${C_PURPLE}[install_cmake]${C_ERROR} ERROR: CMake installation failed (executable not found).${C_RESET}"
