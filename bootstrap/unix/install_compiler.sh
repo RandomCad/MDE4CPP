@@ -12,6 +12,8 @@ if [[ -z "${MDE4CPP_COMPILER_VERSION:-}" ]]; then
     exit 1
 fi
 
+FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
+
 if [ "$(uname -s)" = "Darwin" ]; then
     GCC_MAJOR="${MDE4CPP_COMPILER_VERSION%%.*}"
     if command -v "g++-$GCC_MAJOR" >/dev/null 2>&1; then
@@ -31,12 +33,16 @@ else
         echo "${C_PURPLE}[install_compiler]${C_SUCCESS} GCC ${INSTALLED_GCC} is already installed. Skipping.${C_RESET}"
         exit 0
       fi
-      echo "${C_PURPLE}[install_compiler]${C_SUCCESS} Found GCC ${INSTALLED_GCC}. Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
+      action="$(decide_reinstall_action "install_compiler" "${INSTALLED_GCC}" "${MDE4CPP_COMPILER_VERSION}")"
+      case "$action" in
+        install) ;;
+        skip) exit 0 ;;
+        fail) exit 1 ;;
+      esac
+      echo "${C_PURPLE}[install_compiler]${C_INFO} Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
     else
       echo "${C_PURPLE}[install_compiler]${C_INFO} GCC is not installed. Installing GCC ${MDE4CPP_COMPILER_VERSION}.${C_RESET}"
     fi
-
-    require_sudo "$@"
 
     pkg_mgr=""
     install_cmd=""
@@ -74,14 +80,19 @@ else
     fi
 
     echo "${C_PURPLE}[install_compiler]${C_INFO} Using package manager: ${pkg_mgr}${C_RESET}"
-    ${update_cmd}
-    ${install_cmd} ${install_pkgs}
+    sudo ${update_cmd}
+    sudo ${install_cmd} ${install_pkgs}
+
+    if [[ "${pkg_mgr}" == "apt" ]] && command -v update-alternatives >/dev/null 2>&1; then
+      sudo update-alternatives --install /usr/bin/gcc gcc "/usr/bin/gcc-${MDE4CPP_COMPILER_VERSION%%.*}" 100
+      sudo update-alternatives --install /usr/bin/g++ g++ "/usr/bin/g++-${MDE4CPP_COMPILER_VERSION%%.*}" 100
+    fi
 
     if [[ -z "${GPP_PATH}" ]]; then
-      GPP_PATH="$(command -v g++)"
+      GPP_PATH="$(command -v g++ || true)"
     fi
-    if [[ -z "${CPP_PATH}" ]] && command -v cpp >/dev/null 2>&1; then
-      CPP_PATH="$(command -v cpp)"
+    if [[ -z "${CPP_PATH}" ]]; then
+      CPP_PATH="$(command -v "cpp-${MDE4CPP_COMPILER_VERSION%%.*}" || command -v cpp || true)"
     fi
 
     if [[ -n "${GPP_PATH}" && -n "${CPP_PATH}" ]]; then

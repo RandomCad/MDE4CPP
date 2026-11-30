@@ -12,6 +12,8 @@ if [[ -z "${MDE4CPP_JAVA_VERSION:-}" ]]; then
     exit 1
 fi
 
+FORCE_REINSTALL="${FORCE_REINSTALL:-false}"
+
 JAVA_MAJOR="${MDE4CPP_JAVA_VERSION%%.*}"
 
 if [ "$(uname -s)" = "Darwin" ]; then
@@ -20,6 +22,17 @@ if [ "$(uname -s)" = "Darwin" ]; then
         echo "${C_PURPLE}[install_java]${C_SUCCESS} Java $JAVA_MAJOR is already installed.${C_RESET}"
         JAVA_HOME=$(/usr/libexec/java_home -v "$JAVA_MAJOR")
     else
+      if command -v java >/dev/null 2>&1; then
+        INSTALLED_MAJOR="$(java -version 2>&1 | awk -F[\".] '/version/ {print $2; exit}')"
+        if [[ -n "${INSTALLED_MAJOR}" ]]; then
+          action="$(decide_reinstall_action "install_java" "${INSTALLED_MAJOR}" "${MDE4CPP_JAVA_VERSION}")"
+          case "$action" in
+            install) ;;
+            skip) exit 0 ;;
+            fail) exit 1 ;;
+          esac
+        fi
+      fi
         echo "${C_PURPLE}[install_java]${C_INFO} Java $JAVA_MAJOR is not installed.${C_RESET}"
         if ! command -v brew >/dev/null 2>&1; then
           echo "${C_PURPLE}[install_java]${C_ERROR} ERROR: Homebrew is required on macOS. Install it from https://brew.sh/${C_RESET}"
@@ -42,12 +55,16 @@ else
         echo "${C_PURPLE}[install_java]${C_SUCCESS} Java ${MDE4CPP_JAVA_VERSION} is already installed. Skipping.${C_RESET}"
         exit 0
       fi
-      echo "${C_PURPLE}[install_java]${C_SUCCESS} Found Java ${INSTALLED_MAJOR}. Installing Java ${MDE4CPP_JAVA_VERSION}.${C_RESET}"
+      action="$(decide_reinstall_action "install_java" "${INSTALLED_MAJOR}" "${MDE4CPP_JAVA_VERSION}")"
+      case "$action" in
+        install) ;;
+        skip) exit 0 ;;
+        fail) exit 1 ;;
+      esac
+      echo "${C_PURPLE}[install_java]${C_INFO} Installing Java ${MDE4CPP_JAVA_VERSION}.${C_RESET}"
     else
       echo "${C_PURPLE}[install_java]${C_INFO} Java is not installed. Installing Java ${MDE4CPP_JAVA_VERSION}.${C_RESET}"
     fi
-
-    require_sudo "$@"
 
     pkg_mgr=""
     install_cmd=""
@@ -85,8 +102,8 @@ else
     fi
 
     echo "${C_PURPLE}[install_java]${C_INFO} Using package manager: ${pkg_mgr}${C_RESET}"
-    ${update_cmd}
-    ${install_cmd} ${install_pkg}
+	sudo ${update_cmd}
+	sudo ${install_cmd} ${install_pkg}
 
     JAVA_HOME=""
     for candidate in "/usr/lib/jvm/java-${MDE4CPP_JAVA_VERSION}-openjdk-amd64" "/usr/lib/jvm/java-${MDE4CPP_JAVA_VERSION}-openjdk" "/usr/lib/jvm/java-${MDE4CPP_JAVA_VERSION}-oracle"; do
@@ -115,9 +132,9 @@ else
       alt_path="${JAVA_HOME}/bin/${tool}"
       if [[ -x "${alt_path}" ]]; then
         if ! update-alternatives --list "${tool}" 2>/dev/null | grep -Fxq "${alt_path}"; then
-          update-alternatives --install "/usr/bin/${tool}" "${tool}" "${alt_path}" "${JAVA_PRIORITY}"
+          sudo update-alternatives --install "/usr/bin/${tool}" "${tool}" "${alt_path}" "${JAVA_PRIORITY}"
         fi
-        update-alternatives --set "${tool}" "${alt_path}"
+        sudo update-alternatives --set "${tool}" "${alt_path}"
       fi
     done
 
