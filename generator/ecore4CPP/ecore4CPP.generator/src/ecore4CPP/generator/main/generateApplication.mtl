@@ -187,7 +187,7 @@ plugins{
 }
 import org.gradle.internal.os.OperatingSystem;
 
-description 'Compile task for project: App_[packageName/]'
+description 'Compile task for project: [if (isTestApplication())][packageName/]Test[else]App_[packageName/][/if]'
 
 task compileApplicationFor[packageName.toUpperFirst()/]Src(type: tui.sse.mde4cpp.MDE4CPPCompile) {
 	[comment output location of the cmake install step; rootDir is wrong if the model lives in a separate gradle build (examples) /]
@@ -219,6 +219,18 @@ task compileApplicationFor[packageName.toUpperFirst()/]Src(type: tui.sse.mde4cpp
 		outputs.upToDateWhen { false }
 	}
 
+[if (isTestApplication())]
+	[comment test applications are shared libraries /]
+	if(OperatingSystem.current().isWindows()){
+		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file(['['/]mde4cppHome,'application',appFolder,'[packageName/]Test' + '.dll'[']'/].join(File.separator))}
+		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))    {outputs.file file(['['/]mde4cppHome,'application',appFolder,'[packageName/]Test' + 'd' + '.dll'[']'/].join(File.separator))}
+	}
+	else if(OperatingSystem.current().isLinux() || OperatingSystem.current().isMacOsX()){
+		def libExt = OperatingSystem.current().isMacOsX() ? '.dylib' : '.so'
+		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file(['['/]mde4cppHome,'application',appFolder,'lib[packageName/]Test' + libExt[']'/].join(File.separator))}
+		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))    {outputs.file file(['['/]mde4cppHome,'application',appFolder,'lib[packageName/]Test' + 'd' + libExt[']'/].join(File.separator))}
+	}
+[else]
 	if(OperatingSystem.current().isWindows()){
 		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file(['['/]mde4cppHome,'application',appFolder,'App_' + '[packageName/]' +       '.exe'[']'/].join(File.separator))}
 		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))    {outputs.file file(['['/]mde4cppHome,'application',appFolder,'App_' + '[packageName/]' + 'd' + '.exe'[']'/].join(File.separator))}
@@ -227,6 +239,7 @@ task compileApplicationFor[packageName.toUpperFirst()/]Src(type: tui.sse.mde4cpp
 		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file(['['/]mde4cppHome,'application',appFolder,'App_' + '[packageName/]'      [']'/].join(File.separator))}
 		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))    {outputs.file file(['['/]mde4cppHome,'application',appFolder,'App_' + '[packageName/]' + 'd'[']'/].join(File.separator))}
 	}
+[/if]
 }
 
 task clean {

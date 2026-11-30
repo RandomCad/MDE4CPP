@@ -22,18 +22,10 @@
 
 [template public generateTestApplication(aPackage : EPackage) { 
 	packageName : String = aPackage.name; 
-	fileName : String = '../application/src/main.cpp';
 	testFileName : String = 'test/' + packageName + 'Test.cpp';
 	testedPackage : EPackage = if (aPackage.isTestModel()) then aPackage.testedPackages()->first().getRootPackage() else aPackage.getRootPackage() endif;
 	testedName : String = testedPackage.name;
 }]
-[printInfo(fileGenerationMessage(fileName, 'test application source file'), 2)/]
-[file (fileName, false, 'UTF-8')]
-#include <tau/tau.h>
-
-TAU_MAIN()
-[/file]
-
 [printInfo(fileGenerationMessage(testFileName, 'test source file'), 2)/]
 [file (testFileName, false, 'UTF-8')]
 
@@ -74,6 +66,9 @@ TEST([packageName/], [testCase.testCaseName()/])
 }
 
 [/for]
+// Each test library brings its own tau context and has no main function.
+// TAU_NO_MAIN has to be the last statement of the translation unit.
+TAU_NO_MAIN()
 [/file]
 
 [file ('../application/src/CMakeLists.txt', false, 'UTF-8')]
@@ -86,7 +81,7 @@ CMAKE_MINIMUM_REQUIRED(VERSION 4.0)
 
 # [protected ('project_name')]
 # You may manually edit the project name, won't be overwritten upon generation.
-PROJECT(App_[packageName/])
+PROJECT([packageName/]Test)
 # [/protected]
 
 IF(NOT CMAKE_BUILD_TYPE) 
@@ -107,7 +102,6 @@ SET(CMAKE_CXX_FLAGS_RELEASE " -O3 -DNDEBUG")
 string(REPLACE "\\" "/" MDE4CPP_HOME $ENV{MDE4CPP_HOME})
 
 SET(SOURCE_FILES
-	main.cpp
 	../../src_gen/test/[packageName/]Test.cpp
 # [protected ('cpp')]
 # You may manually edit the following lines, won't be overwritten upon generation.
@@ -140,10 +134,13 @@ ELSE()
 	[generateCMakeFindLibraryCommands('', 'lib', 'Win')/]
 ENDIF()
 
-ADD_EXECUTABLE(${PROJECT_NAME} ${SOURCE_FILES})
+ADD_LIBRARY(${PROJECT_NAME} SHARED ${SOURCE_FILES})
 SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES DEBUG_POSTFIX "d")
+IF(WIN32)
+	SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
+ENDIF()
 
-# Test application: find the linked libraries in the folder of the executable
+# Test library: find the linked libraries in the folder of the library
 IF(APPLE)
 	SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES BUILD_RPATH "@loader_path" INSTALL_RPATH "@loader_path")
 ELSEIF(UNIX)
@@ -164,11 +161,12 @@ ENDIF()
 # libraries they need, so that the folder is self-contained.
 INSTALL(TARGETS ${PROJECT_NAME} 
 	RUNTIME DESTINATION ${MDE4CPP_HOME}/application/test
+	LIBRARY DESTINATION ${MDE4CPP_HOME}/application/test
 )
 
 INSTALL(CODE "
 	file(GET_RUNTIME_DEPENDENCIES
-		EXECUTABLES $<TARGET_FILE:${PROJECT_NAME}>
+		LIBRARIES $<TARGET_FILE:${PROJECT_NAME}>
 		DIRECTORIES ${MDE4CPP_HOME}/application/bin
 		RESOLVED_DEPENDENCIES_VAR testAppDependencies
 		UNRESOLVED_DEPENDENCIES_VAR testAppUnresolved
