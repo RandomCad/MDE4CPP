@@ -47,7 +47,8 @@ def allEcoreModelExamples =
 def allEcoreTestSuiteModels =
 [
 //	[{Model project directory}, {Model name}, {taskName}]
-	 ['./TestSuite/copyTest/', 'copyTest', 'CopyTest']
+	 ['./TestSuite/DiamondProblem/', 'DiamondProblem', 'DiamondProblem']
+	,['./TestSuite/copyTest/', 'copyTest', 'CopyTest']
 	,['./TestSuite/externalCopyTest/', 'externalCopyTest', 'ExternalCopyTest']
 //	,['./TestSuite/eInvokeTest/', 'EInvokeTest', 'EInvokeTest']
 //	,['./TestSuite/SubPackagetest/', 'tobedone', 'Tobedone']
