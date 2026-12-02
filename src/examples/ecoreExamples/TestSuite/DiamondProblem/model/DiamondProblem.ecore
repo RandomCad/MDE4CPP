@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="DiamondProblem" nsURI="http://sse.tu-ilmenau.de/DiamondProblem" nsPrefix="DiamondProblem">
+  <eAnnotations source="http://tu-ilmenau.de/sse/testApplication">
+    <details key="includes" value="#include &quot;DiamondProblem/impl/MergeImpl.hpp&quot;&#xA;#include &lt;limits.h>&#xA;#ifdef _WIN32&#xA;&#x9;#include &quot;windows.h&quot;&#xA;#endif"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="Base">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+      <details key="implIncludes" value="#include &lt;sstream>"/>
+    </eAnnotations>
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; &quot;b:&quot; &lt;&lt; m_b &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="m_b = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="b" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sub1" eSuperTypes="#//Base">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; BaseImpl::toString() &lt;&lt; &quot;s1:&quot; &lt;&lt; m_s1 &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="BaseImpl::init(i);&#xA;m_s1 = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="s1" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sub2" eSuperTypes="#//Base">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; BaseImpl::toString() &lt;&lt; &quot;s2:&quot; &lt;&lt; m_s2 &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="BaseImpl::init(i);&#xA;m_s2 = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="s2" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Merge" eSuperTypes="#//Sub2 #//Sub1">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;&#x9;stream &lt;&lt; Sub1Impl::toString() &lt;&lt; Sub2Impl::toString() &lt;&lt; &quot;m:&quot; &lt;&lt; m_m &lt;&lt; std::endl;&#xA;&#x9;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="Sub1Impl::init(i);&#xA;Sub2Impl::init(i);&#xA;m_m = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+</ecore:EPackage>
