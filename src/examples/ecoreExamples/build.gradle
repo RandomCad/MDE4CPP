@@ -49,7 +49,7 @@ def allEcoreTestSuiteModels =
 //	[{Model project directory}, {Model name}, {taskName}]
 	 ['./TestSuite/DiamondProblem/', 'DiamondProblem', 'DiamondProblem']
 	,['./TestSuite/copyTest/', 'copyTest', 'CopyTest']
-	,['./TestSuite/externalCopyTest/', 'externalCopyTest', 'ExternalCopyTest']
+	,['./TestSuite/externalDiamondProblemTest/', 'externalDiamondProblemTest', 'ExternalDiamondProblemTest']
 //	,['./TestSuite/eInvokeTest/', 'EInvokeTest', 'EInvokeTest']
 //	,['./TestSuite/SubPackagetest/', 'tobedone', 'Tobedone']
 	,['./TestSuite/SubsetUnionExample/SubsetUnion/', 'subsetUnion', 'SubsetUnion']	
