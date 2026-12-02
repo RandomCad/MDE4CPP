@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="DiamondProblem" nsURI="http://sse.tu-ilmenau.de/DiamondProblem" nsPrefix="DiamondProblem">
+  <eAnnotations source="http://tu-ilmenau.de/sse/testApplication">
+    <details key="includes" value="#include &quot;DiamondProblem/impl/MergeImpl.hpp&quot;&#xA;#include &lt;limits.h>&#xA;#ifdef _WIN32&#xA;&#x9;#include &quot;windows.h&quot;&#xA;#endif"/>
+    <details key="testCase.toStringBase" value="&#x9;std::shared_ptr&lt;Base&gt; v_min = factory-&gt;createBase();&#xA;&#x9;std::shared_ptr&lt;Base&gt; v_minus5 = factory-&gt;createBase();&#xA;&#x9;std::shared_ptr&lt;Base&gt; v_0 = factory-&gt;createBase();&#xA;&#x9;std::shared_ptr&lt;Base&gt; v_5 = factory-&gt;createBase();&#xA;&#x9;std::shared_ptr&lt;Base&gt; v_max = factory-&gt;createBase();&#xA;&#xA;&#x9;v_min-&gt;init(INT_MIN);&#xA;&#x9;v_minus5-&gt;init(-5);&#xA;&#x9;v_0-&gt;init(0);&#xA;&#x9;v_5-&gt;init(5);&#xA;&#x9;v_max-&gt;init(INT_MAX);&#xA;&#xA;&#x9;REQUIRE_STREQ(&quot;b:-2147483648,&quot;, v_min-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:-5,&quot;, v_minus5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:0,&quot;, v_0-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:5,&quot;, v_5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:2147483647,&quot;, v_max-&gt;toString().c_str());"/>
+    <details key="testCase.toStringSub1" value="&#x9;std::shared_ptr&lt;Sub1&gt; v_min = factory-&gt;createSub1();&#xA;&#x9;std::shared_ptr&lt;Sub1&gt; v_minus5 = factory-&gt;createSub1();&#xA;&#x9;std::shared_ptr&lt;Sub1&gt; v_0 = factory-&gt;createSub1();&#xA;&#x9;std::shared_ptr&lt;Sub1&gt; v_5 = factory-&gt;createSub1();&#xA;&#x9;std::shared_ptr&lt;Sub1&gt; v_max = factory-&gt;createSub1();&#xA;&#xA;&#x9;v_min-&gt;init(INT_MIN);&#xA;&#x9;v_minus5-&gt;init(-5);&#xA;&#x9;v_0-&gt;init(0);&#xA;&#x9;v_5-&gt;init(5);&#xA;&#x9;v_max-&gt;init(INT_MAX);&#xA;&#xA;&#x9;REQUIRE_STREQ(&quot;b:-2147483648,s1:-2147483648,&quot;, v_min-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:-5,s1:-5,&quot;, v_minus5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:0,s1:0,&quot;, v_0-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:5,s1:5,&quot;, v_5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:2147483647,s1:2147483647,&quot;, v_max-&gt;toString().c_str());"/>
+    <details key="testCase.toStringSub2" value="&#x9;std::shared_ptr&lt;Sub2&gt; v_min = factory-&gt;createSub2();&#xA;&#x9;std::shared_ptr&lt;Sub2&gt; v_minus5 = factory-&gt;createSub2();&#xA;&#x9;std::shared_ptr&lt;Sub2&gt; v_0 = factory-&gt;createSub2();&#xA;&#x9;std::shared_ptr&lt;Sub2&gt; v_5 = factory-&gt;createSub2();&#xA;&#x9;std::shared_ptr&lt;Sub2&gt; v_max = factory-&gt;createSub2();&#xA;&#xA;&#x9;v_min-&gt;init(INT_MIN);&#xA;&#x9;v_minus5-&gt;init(-5);&#xA;&#x9;v_0-&gt;init(0);&#xA;&#x9;v_5-&gt;init(5);&#xA;&#x9;v_max-&gt;init(INT_MAX);&#xA;&#xA;&#x9;REQUIRE_STREQ(&quot;b:-2147483648,s2:-2147483648,&quot;, v_min-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:-5,s2:-5,&quot;, v_minus5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:0,s2:0,&quot;, v_0-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:5,s2:5,&quot;, v_5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:2147483647,s2:2147483647,&quot;, v_max-&gt;toString().c_str());"/>
+    <details key="testCase.toStringMerge" value="&#x9;std::shared_ptr&lt;Merge&gt; v_min = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;Merge&gt; v_minus5 = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;Merge&gt; v_0 = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;Merge&gt; v_5 = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;Merge&gt; v_max = factory-&gt;createMerge();&#xA;&#xA;&#x9;v_min-&gt;init(INT_MIN);&#xA;&#x9;v_minus5-&gt;init(-5);&#xA;&#x9;v_0-&gt;init(0);&#xA;&#x9;v_5-&gt;init(5);&#xA;&#x9;v_max-&gt;init(INT_MAX);&#xA;&#xA;&#x9;REQUIRE_STREQ(&quot;b:-2147483648,s1:-2147483648,b:-2147483648,s2:-2147483648,m:-2147483648\n&quot;, v_min-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:-5,s1:-5,b:-5,s2:-5,m:-5\n&quot;, v_minus5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:0,s1:0,b:0,s2:0,m:0\n&quot;, v_0-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:5,s1:5,b:5,s2:5,m:5\n&quot;, v_5-&gt;toString().c_str());&#xA;&#x9;REQUIRE_STREQ(&quot;b:2147483647,s1:2147483647,b:2147483647,s2:2147483647,m:2147483647\n&quot;, v_max-&gt;toString().c_str());"/>
+    <details key="testCase.initPropagatesFromMerge" value="&#x9;std::shared_ptr&lt;Merge&gt; m = factory-&gt;createMerge();&#xA;&#x9;m-&gt;init(1);&#xA;&#xA;&#x9;// init on the top level has to propagate to every level of the hierarchy&#xA;&#x9;REQUIRE_EQ(1, m-&gt;getB());&#xA;&#x9;REQUIRE_EQ(1, m-&gt;getS1());&#xA;&#x9;REQUIRE_EQ(1, m-&gt;getS2());&#xA;&#x9;REQUIRE_EQ(1, m-&gt;getM());&#xA;&#x9;REQUIRE_STREQ(&quot;b:1,s1:1,b:1,s2:1,m:1\n&quot;, m-&gt;toString().c_str());"/>
+    <details key="testCase.initThroughSubtypeReferences" value="&#x9;// init is virtual, so a call through a supertype reference reaches Merge::init and propagates to all levels&#xA;&#x9;std::shared_ptr&lt;Merge&gt; m = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;Sub1&gt; asSub1 = m;&#xA;&#x9;std::shared_ptr&lt;Sub2&gt; asSub2 = m;&#xA;&#x9;std::shared_ptr&lt;Base&gt; asBase = m;&#xA;&#xA;&#x9;m-&gt;init(1);&#xA;&#x9;REQUIRE_STREQ(&quot;b:1,s1:1,b:1,s2:1,m:1\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;asSub1-&gt;init(2);&#xA;&#x9;REQUIRE_STREQ(&quot;b:2,s1:2,b:2,s2:2,m:2\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;asSub2-&gt;init(3);&#xA;&#x9;REQUIRE_STREQ(&quot;b:3,s1:3,b:3,s2:3,m:3\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;asBase-&gt;init(4);&#xA;&#x9;REQUIRE_STREQ(&quot;b:4,s1:4,b:4,s2:4,m:4\n&quot;, m-&gt;toString().c_str());"/>
+    <details key="testCase.initPerLevel" value="&#x9;// Qualified calls bypass virtual dispatch, so every level can be initialised on its own.&#xA;&#x9;// Base is a virtual base class and exists only once: the last Base init (5) wins for b.&#xA;&#x9;std::shared_ptr&lt;Merge&gt; m = factory-&gt;createMerge();&#xA;&#x9;std::shared_ptr&lt;MergeImpl&gt; mImpl = std::dynamic_pointer_cast&lt;MergeImpl&gt;(m);&#xA;&#xA;&#x9;m-&gt;init(1);&#xA;&#x9;mImpl-&gt;Sub1Impl::init(2);&#xA;&#x9;REQUIRE_STREQ(&quot;b:2,s1:2,b:2,s2:1,m:1\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;mImpl-&gt;Sub2Impl::init(3);&#xA;&#x9;REQUIRE_STREQ(&quot;b:3,s1:2,b:3,s2:3,m:1\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;mImpl-&gt;BaseImpl::init(4);&#xA;&#x9;REQUIRE_STREQ(&quot;b:4,s1:2,b:4,s2:3,m:1\n&quot;, m-&gt;toString().c_str());&#xA;&#xA;&#x9;mImpl-&gt;BaseImpl::init(5);&#xA;&#x9;REQUIRE_STREQ(&quot;b:5,s1:2,b:5,s2:3,m:1\n&quot;, m-&gt;toString().c_str());"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="Base">
+    <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+      <details key="implIncludes" value="#include &lt;sstream>"/>
+    </eAnnotations>
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; &quot;b:&quot; &lt;&lt; m_b &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="m_b = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="b" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sub1" eSuperTypes="#//Base">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; BaseImpl::toString() &lt;&lt; &quot;s1:&quot; &lt;&lt; m_s1 &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="BaseImpl::init(i);&#xA;m_s1 = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="s1" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sub2" eSuperTypes="#//Base">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;stream &lt;&lt; BaseImpl::toString() &lt;&lt; &quot;s2:&quot; &lt;&lt; m_s2 &lt;&lt; &quot;,&quot;;&#xA;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="BaseImpl::init(i);&#xA;m_s2 = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="s2" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Merge" eSuperTypes="#//Sub2 #//Sub1">
+    <eOperations name="toString" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="std::stringstream stream;&#xA;&#x9;stream &lt;&lt; Sub1Impl::toString() &lt;&lt; Sub2Impl::toString() &lt;&lt; &quot;m:&quot; &lt;&lt; m_m &lt;&lt; std::endl;&#xA;&#x9;return stream.str();"/>
+        <details key="const"/>
+      </eAnnotations>
+    </eOperations>
+    <eOperations name="init">
+      <eAnnotations source="http://tu-ilmenau.de/sse/codegen">
+        <details key="body" value="Sub1Impl::init(i);&#xA;Sub2Impl::init(i);&#xA;m_m = i;"/>
+      </eAnnotations>
+      <eParameters name="i" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eOperations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="m" lowerBound="1" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+  </eClassifiers>
+</ecore:EPackage>
