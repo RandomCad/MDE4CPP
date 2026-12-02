@@ -33,7 +33,7 @@ task generateCopyTest(type: tui.sse.mde4cpp.MDE4CPPGenerate) {
 	description 'generate C++ code of copyTest.ecore model copyTest' 
 
 	modelFilePath = file('.' + File.separator + 'model' + File.separator + 'copyTest.ecore')
-	relatedModels = ['ecore']	
+	relatedModels = ['DiamondProblem', 'ecore']	
 	outputs.files(fileTree('./src_gen/copyTest') {
         exclude '.cmake/**'
     })
@@ -51,16 +51,13 @@ task compileCopyTest() {
 
 	mustRunAfter = ["generateCopyTest"]
 	
-	def buildFile = file('src_gen'+ File.separator + 'build.gradle')
-	
-	if(buildFile.exists()) {
-		dependsOn 'src_gen:compileCopyTestSrc'
-	} else {
-		dependsOn 'runCommandCompileCopyTest'
-	}
+	dependsOn { getRootProject().getTasksByName('compileDiamondProblem', true) }
+	dependsOn { getRootProject().getTasksByName('compileEcore', true) }
 	
 		mustRunAfter = [
 			'generateCopyTest'
+			, getRootProject().getTasksByName('compileDiamondProblem', true)
+			, getRootProject().getTasksByName('buildDiamondProblem', true)
 			, getRootProject().getTasksByName('compileEcore', true)
 			, getRootProject().getTasksByName('buildEcore', true)
 		]
@@ -83,5 +80,6 @@ task buildCopyTest() {
 	dependsOn 'compileCopyTest'
 	dependsOn 'compileApplicationForCopyTest'
 
+	dependsOn getRootProject().getTasksByName('buildDiamondProblem', true)
 	dependsOn getRootProject().getTasksByName('buildEcore', true)
 }
