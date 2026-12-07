@@ -204,6 +204,8 @@ task compileApplicationFor[packageName.toUpperFirst()/]Src(type: tui.sse.mde4cpp
     })
 [if (isTestApplication())]
 	inputs.files(fileTree('..' + File.separator + 'src_gen' + File.separator + 'test'))
+	[comment the shared tau library has to be installed (only part of the framework build, not of example builds) /]
+	dependsOn getRootProject().getTasksByName('compileTauShared', true)
 [if (aPackage.isTestModel())]
 	[comment rebuilt tested libraries have to be copied to application/test again /]
 [for (pack : EPackage | aPackage.metaModelLibraries()->reject(doNotGenerateEPackage())) ? (not(pack.name = aPackage.name))]

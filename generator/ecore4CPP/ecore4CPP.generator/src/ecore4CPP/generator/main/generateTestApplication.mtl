@@ -66,9 +66,8 @@ TEST([packageName/], [testCase.testCaseName()/])
 }
 
 [/for]
-// Each test library brings its own tau context and has no main function.
-// TAU_NO_MAIN has to be the last statement of the translation unit.
-TAU_NO_MAIN()
+// The tests register themselves into the shared tau library (tauShared) when the library is loaded.
+// A test library has no main function, the test loader calls tauMain().
 [/file]
 
 [file ('../application/src/CMakeLists.txt', false, 'UTF-8')]
@@ -134,8 +133,18 @@ ELSE()
 	[generateCMakeFindLibraryCommands('', 'lib', 'Win')/]
 ENDIF()
 
+# Shared tau library (owner of the test registry), installed to application/test by the tauShared project
+IF (CMAKE_BUILD_TYPE STREQUAL "Debug")
+	FIND_LIBRARY(TAUSHARED tauSharedd ${MDE4CPP_HOME}/application/test ${MDE4CPP_HOME}/application/lib)
+ELSE()
+	FIND_LIBRARY(TAUSHARED tauShared ${MDE4CPP_HOME}/application/test ${MDE4CPP_HOME}/application/lib)
+ENDIF()
+
 ADD_LIBRARY(${PROJECT_NAME} SHARED ${SOURCE_FILES})
 SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES DEBUG_POSTFIX "d")
+# TAU_SHARED: the tests register into the shared tau library instead of a private tau context
+TARGET_COMPILE_DEFINITIONS(${PROJECT_NAME} PRIVATE TAU_SHARED)
+TARGET_LINK_LIBRARIES(${PROJECT_NAME} ${TAUSHARED})
 IF(WIN32)
 	SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 ENDIF()
@@ -167,7 +176,7 @@ INSTALL(TARGETS ${PROJECT_NAME}
 INSTALL(CODE "
 	file(GET_RUNTIME_DEPENDENCIES
 		LIBRARIES $<TARGET_FILE:${PROJECT_NAME}>
-		DIRECTORIES ${MDE4CPP_HOME}/application/bin
+		DIRECTORIES ${MDE4CPP_HOME}/application/bin ${MDE4CPP_HOME}/application/test
 		RESOLVED_DEPENDENCIES_VAR testAppDependencies
 		UNRESOLVED_DEPENDENCIES_VAR testAppUnresolved
 	)
