@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="testLoader" nsURI="http://sse.tu-ilmenau.de/testLoader" nsPrefix="testLoader">
+  <eAnnotations source="http://tu-ilmenau.de/sse/prepareApplication">
+    <details key="includes" value="#include &quot;testLoader/TestLoaderFactory.hpp&quot;&#xA;#include &quot;testLoader/TestLoader.hpp&quot;"/>
+    <details key="body" value="// implemented in a following step"/>
+  </eAnnotations>
+  <eClassifiers xsi:type="ecore:EClass" name="TestLoader">
+    <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+      <details key="documentation" value="Loads the test libraries generated for testApplication models and runs their tests through the shared tau library (tauShared)."/>
+    </eAnnotations>
+    <eOperations name="loadLibrary" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean">
+      <eParameters name="path" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eOperations>
+    <eOperations name="loadAll" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eOperations name="run" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eOperations name="unloadAll"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="testDirectory" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="filter" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="noColor" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="false"/>
+  </eClassifiers>
+</ecore:EPackage>

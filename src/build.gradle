@@ -79,6 +79,14 @@ task buildUMLProfiles() {
 	dependsOn 'common:UML4CPPProfile:buildUML4CPPProfile'
 }
 
+task buildTestLoader() {
+	group 'Source'
+	description 'generate and compile the test loader model (loads and runs the generated test libraries)'
+
+	dependsOn 'common:testLoader:buildTestLoader'
+	dependsOn 'common:testLoader:tauShared:compileTauShared'
+}
+
 task buildOCLAll() { 
 	group 'Source'
 	description 'generate and compile All OCL components meta-model and parser'
