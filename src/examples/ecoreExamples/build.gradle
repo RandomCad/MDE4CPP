@@ -228,3 +228,27 @@ task buildEcoreTestSuite()
     
     dependsOn(tasks)
 }
+
+task runEcoreTestSuite(type: Exec)
+{
+	group 'Tests'
+	description 'run all test libraries in application/test with the test loader (build it first: gradlew buildTestLoader)'
+
+	dependsOn buildEcoreTestSuite
+
+	def mde4cppHome = System.getenv('MDE4CPP_HOME') ?: rootDir.toString()
+	def binFolder = [mde4cppHome, 'application', 'bin'].join(File.separator)
+	def release = project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')
+	def exeName = 'App_testLoader' + (release ? '' : 'd') + (OperatingSystem.current().isWindows() ? '.exe' : '')
+
+	workingDir = binFolder
+	if (OperatingSystem.current().isWindows()) {
+		environment 'PATH', binFolder + File.pathSeparator + System.getenv('PATH')
+	} else if (OperatingSystem.current().isMacOsX()) {
+		environment 'DYLD_LIBRARY_PATH', binFolder
+	} else {
+		environment 'LD_LIBRARY_PATH', binFolder
+	}
+	// the exit code is the number of failed tests
+	commandLine = [binFolder + File.separator + exeName, [mde4cppHome, 'application', 'test'].join(File.separator)]
+}

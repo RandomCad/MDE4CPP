@@ -1,0 +1,89 @@
+/*
+ * MDE4CPP - Model Driven Engineering for C++
+ * Copyright (c) TU Ilmenau, Systems and Software Engineering Group
+ * MIT License
+ */
+
+// Tau is the git submodule ../tau (https://github.com/RandomCad/tau, branch feat/shared-library-support).
+// Its headers are delivered to application/include/tau and a shared library "tauShared" owning the
+// test registry is built from them and delivered to application/test.
+
+plugins{
+	id "tui.sse.mde4cpp.MDE4CPPCompile" version "0.6"
+}
+import org.gradle.internal.os.OperatingSystem;
+
+description "Build task for project: tauShared"
+
+def mde4cppHome = System.getenv('MDE4CPP_HOME') ?: rootDir.absolutePath
+def tauHeaders = file('../tau/tau')
+
+task checkTauSubmodule {
+	description 'fail with a hint if the tau git submodule is not checked out'
+	doLast {
+		if (!file("${tauHeaders}/tau.h").exists()) {
+			throw new GradleException("Tau submodule is missing, run: git submodule update --init src/common/testLoader/tau")
+		}
+	}
+}
+
+task deliverTau(type: Copy) {
+	group 'tauShared'
+	description 'deliver tau headers to %MDE4CPP_HOME%/application/include/tau'
+
+	dependsOn checkTauSubmodule
+	from(tauHeaders) {
+		include '*.h'
+	}
+	into "${mde4cppHome}/application/include/tau"
+}
+
+task compileTauShared(type: tui.sse.mde4cpp.MDE4CPPCompile) {
+	group 'tauShared'
+	description 'compile tauShared'
+
+	dependsOn deliverTau
+	projectFolder = file('src')
+
+	inputs.files(fileTree('.') {
+		exclude 'src/.cmake/**'
+	})
+	inputs.files(fileTree(tauHeaders) { include '*.h' })
+
+	if(!file(['src','.cmake'].join(File.separator)).exists()){
+		outputs.upToDateWhen { false }
+	}
+
+	if(OperatingSystem.current().isWindows()){
+		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file([mde4cppHome,'application','test',project.name +       '.dll'].join(File.separator))}
+		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))  {outputs.file file([mde4cppHome,'application','test',project.name + 'd' + '.dll'].join(File.separator))}
+	}
+	else if(OperatingSystem.current().isLinux()){
+		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file([mde4cppHome,'application','test','lib' + project.name +       '.so'].join(File.separator))}
+		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))  {outputs.file file([mde4cppHome,'application','test','lib' + project.name + 'd' + '.so'].join(File.separator))}
+	}
+	else if(OperatingSystem.current().isMacOsX()){
+		if(project.hasProperty('RELEASE') && !project.property('RELEASE').equals('0')){outputs.file file([mde4cppHome,'application','test','lib' + project.name +       '.dylib'].join(File.separator))}
+		if(project.hasProperty('DEBUG') && !project.property('DEBUG').equals('0'))  {outputs.file file([mde4cppHome,'application','test','lib' + project.name + 'd' + '.dylib'].join(File.separator))}
+	}
+}
+
+task clean {
+	description 'Extension of gradle built-in task:clean'
+
+	doLast {
+		def dot_cmake = file('src/.cmake')
+		if(dot_cmake.exists()){
+			delete dot_cmake.absolutePath
+			println "deleting: " + dot_cmake.absolutePath
+		}
+		(compileTauShared.outputs.files + deliverTau.outputs.files).each{
+			if(it.exists()){
+				delete it.absolutePath
+				println "deleting: " + it
+			}
+		}
+	}
+}
+
+//EOF

@@ -1,0 +1,4 @@
+[submodule "src/common/testLoader/tau"]
+	path = src/common/testLoader/tau
+	url = git@github.com:RandomCad/tau.git
+	branch = feat/shared-library-support
