@@ -31,6 +31,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     && apt-get install -y --no-install-recommends \
     bash \
     build-essential \
+    ccache \
     cmake \
     g++ \
     g++-mingw-w64-x86-64 \

@@ -1,0 +1,24 @@
+# Developer layer on top of the MDE4CPP build image: adds Claude Code.
+# Build the base first: docker compose build shell
+ARG BASE_IMAGE=mde4cpp:latest
+FROM ${BASE_IMAGE}
+
+# /home/mde4cpp is hidden by the repo bind mount at runtime, so install into
+# /opt/claude and expose the binary on the system PATH.
+USER root
+RUN mkdir -p /opt/claude /opt/claude-state && chown mde4cpp: /opt/claude /opt/claude-state
+USER mde4cpp
+RUN HOME=/opt/claude curl -fsSL https://claude.ai/install.sh | HOME=/opt/claude bash \
+    && sudo ln -sf "$(readlink -f /opt/claude/.local/bin/claude)" /usr/local/bin/claude \
+    && sudo chmod -R a+rX /opt/claude
+
+# Container-only Claude Code policy (overrides the bind-mounted ~/.claude/settings.json):
+# the container is the sandbox, so never prompt.
+RUN sudo mkdir -p /etc/claude-code && printf '%s\n' \
+    '{' \
+    '  "permissions": {' \
+    '    "defaultMode": "bypassPermissions",' \
+    '    "blockReadsOutsideWorkingDirectories": false' \
+    '  },' \
+    '  "skipDangerousModePermissionPrompt": true' \
+    '}' | sudo tee /etc/claude-code/managed-settings.json >/dev/null

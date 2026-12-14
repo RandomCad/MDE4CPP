@@ -1,0 +1,30 @@
+services:
+  # Interactive dev shell with Claude Code. Usage (from docker/):
+  #   docker compose build shell dev && docker compose run --rm dev
+  # then run `claude` inside.
+  dev:
+    extends:
+      file: base.yml
+      service: base-service
+    build:
+      context: ..
+      dockerfile: Dockerfile.dev
+    image: mde4cpp-dev:latest
+    container_name: mde4cpp-dev
+    stdin_open: true
+    tty: true
+    environment:
+      CCACHE_DIR: /home/mde4cpp/.cache/ccache
+      # Container-specific Claude state (sessions, history, .claude.json).
+      CLAUDE_CONFIG_DIR: /opt/claude-state
+    # ':z' relabels bind mounts so SELinux hosts (Fedora/RHEL) allow access.
+    volumes:
+      - ../../:/home/mde4cpp:z
+      - claude-state:/opt/claude-state
+      # Login happens on the host; the container only gets read access.
+      - ~/.claude/.credentials.json:/opt/claude-state/.credentials.json:ro,z
+      - ccache:/home/mde4cpp/.cache/ccache
+    command: /bin/bash
+
+volumes:
+  claude-state:

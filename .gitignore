@@ -72,3 +72,6 @@ application/tools/**/boost_*.zip
 /userProjects
 /src/common/parser/antlr4/antlr4-cpp-runtime-4.12.0-source
 /.vs
+
+# Mount point created by docker/compose/dev.yml
+/.claude.json

@@ -1,6 +1,7 @@
 
 include:
   - compose/setup.yml
+  - compose/dev.yml
   - compose/infrastructure.yml
   - compose/generators.yml
   - compose/core.yml
@@ -14,3 +15,4 @@ include:
 volumes:
   eclipse_data:
   gradle_cache:
+  ccache:
