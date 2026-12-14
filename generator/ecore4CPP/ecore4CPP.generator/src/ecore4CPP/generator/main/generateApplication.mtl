@@ -65,7 +65,7 @@ using namespace [packageName/];
 
 // [/protected]
 
-int main (int argc, char* argv[])
+int main (int argc, char** argv)
 {
 	//Create Model Factory
 	std::shared_ptr<[packageName/]Factory> factory = [packageName/]Factory::eInstance();
