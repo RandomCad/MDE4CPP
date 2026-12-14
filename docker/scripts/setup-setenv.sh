@@ -17,9 +17,9 @@ export WORKER_COUNT=3
 export GRADLE_PARALLEL=true
 
 # Path configurations for Docker
-export PROJECT_DIR="/home/mde4cpp"
-export ECLIPSE_DIR="/home/eclipse/ide"
-export SETENV_FILE="/home/mde4cpp/setenv"
+export PROJECT_DIR="/home/mde4cpp/git/MDE4CPP"
+export ECLIPSE_DIR="/home/mde4cpp/git/eclipse"
+export SETENV_FILE="/home/mde4cpp/git/MDE4CPP/setenv"
 
 echo "Delegating setenv generation to bootstrap/unix/generate_setenv.sh..."
 

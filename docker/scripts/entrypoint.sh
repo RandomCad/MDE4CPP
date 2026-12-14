@@ -2,7 +2,7 @@
 set -e
 
 # Always ensure we are in the right directory
-cd /home/mde4cpp
+cd /home/mde4cpp/git/MDE4CPP
 
 # Setup and source environment
 if [ -f "./docker/scripts/setup-setenv.sh" ]; then

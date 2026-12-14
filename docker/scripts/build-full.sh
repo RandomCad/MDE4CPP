@@ -12,7 +12,7 @@
 set -e  # Exit on any error
 
 # Change to project root if not already there
-cd /home/mde4cpp
+cd /home/mde4cpp/git/MDE4CPP
 
 # Use hardcoded gradlew path
 GRADLEW="./application/tools/gradlew"

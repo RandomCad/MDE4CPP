@@ -19,7 +19,7 @@ services:
       CLAUDE_CONFIG_DIR: /opt/claude-state
     # ':z' relabels bind mounts so SELinux hosts (Fedora/RHEL) allow access.
     volumes:
-      - ../../:/home/mde4cpp:z
+      - ../../:/home/mde4cpp/git/MDE4CPP:z
       - claude-state:/opt/claude-state
       # Login happens on the host; the container only gets read access.
       - ~/.claude/.credentials.json:/opt/claude-state/.credentials.json:ro,z

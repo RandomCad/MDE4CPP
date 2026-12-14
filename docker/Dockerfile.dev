@@ -3,7 +3,7 @@
 ARG BASE_IMAGE=mde4cpp:latest
 FROM ${BASE_IMAGE}
 
-# /home/mde4cpp is hidden by the repo bind mount at runtime, so install into
+# The repo is bind-mounted below /home/mde4cpp/git at runtime; install into
 # /opt/claude and expose the binary on the system PATH.
 USER root
 RUN mkdir -p /opt/claude /opt/claude-state && chown mde4cpp: /opt/claude /opt/claude-state
